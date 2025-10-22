@@ -1,0 +1,47 @@
+### Training Args
+project_name: mini_qwen3
+run_name: pre_001
+training_stage: pre
+output_dir: ./projects/mini_qwen3/outputs
+num_train_epochs: 2
+learning_rate: 1e-4
+weight_decay: 0.0005
+warmup_ratio: 0.01
+<<<<<<< HEAD
+per_device_train_batch_size: 4
+=======
+per_device_train_batch_size: 16
+>>>>>>> dev
+logging_steps: 1
+save_strategy: steps
+save_steps: 20
+save_total_limit: 5
+bf16: true
+fp16: false
+gradient_checkpointing: true
+gradient_accumulation_steps: 2
+dataloader_num_workers: 12
+<<<<<<< HEAD
+# deepspeed: ./projects/mini_qwen3/configs/deepspeed_zero2.json 
+=======
+deepspeed: ./projects/mini_qwen3/configs/deepspeed_zero2.json 
+>>>>>>> dev
+# report_to: [wandb]
+
+### Dataset Args
+train_datasets:
+  # - [Salesforce/wikitext, wikitext-2-raw-v1]
+  - [Salesforce/wikitext, wikitext-2-v1]
+val_datasets: 
+  # - [Salesforce/wikitext, wikitext-2-raw-v1]
+  - [Salesforce/wikitext, wikitext-2-v1]
+
+### Model Args
+model_name_or_path: Qwen/Qwen3-0.6B
+model_base: Qwen3-0.6B
+model_type: PRE
+model_name: Qwen3-0.6B-PRE
+model_max_length: 4096
+
+
+

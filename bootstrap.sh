@@ -1,0 +1,3 @@
+mlx worker launch --gpu 2 --type v100-32g  -- python3 projects/mini_qwen3/train_mini_qwen3.py --train_mode pre --config_path projects/mini_qwen3/configs/pre.yaml
+mlx worker launch --gpu 2 --type v100-32g  -- deepspeed --num_gpus=2 projects/mini_qwen3/train_mini_qwen3.py --train_mode pre --config_path projects/mini_qwen3/configs/pre.yaml
+mlx worker launch --gpu 2 --type v100-32g  -- accelerate launch --num_processes=2 projects/mini_qwen3/train_mini_qwen3.py --train_mode pre --config_path projects/mini_qwen3/configs/pre.yaml
